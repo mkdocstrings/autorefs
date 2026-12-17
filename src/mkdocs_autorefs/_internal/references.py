@@ -159,7 +159,7 @@ class AutorefsInlineProcessor(ReferenceInlineProcessor):
         return self._make_tag(identifier, text, slug=slug), m.start(0), end
 
     def _unstash(self, identifier: str) -> str:
-        stashed_nodes: dict[str, Element | str] = self.md.treeprocessors["inline"].stashed_nodes  # ty:ignore[unresolved-attribute]
+        stashed_nodes: dict[str, Element | str] = self.md.treeprocessors["inline"].stashed_nodes  # ty:ignore[missing-attribute]
 
         def _repl(match: Match) -> str:
             el = stashed_nodes.get(match[1])
@@ -197,7 +197,7 @@ class AutorefsInlineProcessor(ReferenceInlineProcessor):
 
             # Catch single stash entries, like the result of [`Foo`][].
             if match := INLINE_PLACEHOLDER_RE.fullmatch(identifier):
-                stashed_nodes: dict[str, Element | str] = self.md.treeprocessors["inline"].stashed_nodes  # ty:ignore[unresolved-attribute]
+                stashed_nodes: dict[str, Element | str] = self.md.treeprocessors["inline"].stashed_nodes  # ty:ignore[missing-attribute]
                 el = stashed_nodes.get(match[1])
                 if isinstance(el, Element) and el.tag == "code":
                     # The title was wrapped in backticks, we only keep the content,

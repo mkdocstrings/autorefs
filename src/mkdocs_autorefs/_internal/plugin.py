@@ -193,7 +193,7 @@ class AutorefsPlugin(BasePlugin[AutorefsConfig]):
         # mkdocstrings still uses the `page` attribute as a string.
         # Fortunately, it does so in f-strings, so we can simply patch the `__str__` method
         # to render the URL.
-        Page.__str__ = lambda page: page.url  # ty:ignore[invalid-assignment,unresolved-attribute]
+        Page.__str__ = lambda page: page.url  # ty:ignore[invalid-assignment,missing-attribute]
 
         if self.config.link_titles == "auto":
             if getattr(config.theme, "name", None) == "material" and "navigation.instant.preview" in config.theme.get(
@@ -372,7 +372,7 @@ class AutorefsPlugin(BasePlugin[AutorefsConfig]):
                 parent = BacklinkCrumb(title=page.title, url="", parent=parent_breadcrumb)
         if anchor is None:
             return parent
-        if (url := f"{page.url}#{anchor.id}") not in self._breadcrumbs_map:  # ty:ignore[unresolved-attribute]
+        if (url := f"{page.url}#{anchor.id}") not in self._breadcrumbs_map:  # ty:ignore[missing-union-attribute]
             # Skip the parent page if the anchor is a top-level heading, to reduce repetition.
             if anchor.level == 1:
                 parent = parent.parent

@@ -160,7 +160,7 @@ def test_auto_link_titles_external() -> None:
     plugin.config = AutorefsConfig()  # ty:ignore[invalid-assignment]
     plugin.config.link_titles = "auto"
     config = MkDocsConfig()
-    config.theme = Theme(name="material", features=["navigation.instant.preview"])  # ty:ignore[unresolved-attribute]
+    config.theme = Theme(name="material", features=["navigation.instant.preview"])  # ty:ignore[missing-attribute]
     plugin.on_config(config=config)  # ty:ignore[invalid-argument-type]
     assert plugin._link_titles == "external"
 
@@ -172,15 +172,15 @@ def test_auto_link_titles() -> None:
     plugin.config.link_titles = "auto"
     config = MkDocsConfig()
 
-    config.theme = Theme(name="material", features=[])  # ty:ignore[unresolved-attribute]
+    config.theme = Theme(name="material", features=[])  # ty:ignore[missing-attribute]
     plugin.on_config(config=config)  # ty:ignore[invalid-argument-type]
     assert plugin._link_titles is True
 
-    config.theme = Theme("mkdocs")  # ty:ignore[unresolved-attribute]
+    config.theme = Theme("mkdocs")  # ty:ignore[missing-attribute]
     plugin.on_config(config=config)  # ty:ignore[invalid-argument-type]
     assert plugin._link_titles is True
 
-    config.theme = Theme("readthedocs")  # ty:ignore[unresolved-attribute]
+    config.theme = Theme("readthedocs")  # ty:ignore[missing-attribute]
     plugin.on_config(config=config)  # ty:ignore[invalid-argument-type]
     assert plugin._link_titles is True
 
@@ -201,7 +201,7 @@ def test_auto_strip_title_tags_false() -> None:
     plugin.config = AutorefsConfig()  # ty:ignore[invalid-assignment]
     plugin.config.strip_title_tags = "auto"
     config = MkDocsConfig()
-    config.theme = Theme(name="material", features=["content.tooltips"])  # ty:ignore[unresolved-attribute]
+    config.theme = Theme(name="material", features=["content.tooltips"])  # ty:ignore[missing-attribute]
     plugin.on_config(config=config)  # ty:ignore[invalid-argument-type]
     assert plugin._strip_title_tags is False
 
@@ -213,15 +213,15 @@ def test_auto_strip_title_tags_true() -> None:
     plugin.config.strip_title_tags = "auto"
     config = MkDocsConfig()
 
-    config.theme = Theme(name="material", features=[])  # ty:ignore[unresolved-attribute]
+    config.theme = Theme(name="material", features=[])  # ty:ignore[missing-attribute]
     plugin.on_config(config=config)  # ty:ignore[invalid-argument-type]
     assert plugin._strip_title_tags is True
 
-    config.theme = Theme("mkdocs")  # ty:ignore[unresolved-attribute]
+    config.theme = Theme("mkdocs")  # ty:ignore[missing-attribute]
     plugin.on_config(config=config)  # ty:ignore[invalid-argument-type]
     assert plugin._strip_title_tags is True
 
-    config.theme = Theme("readthedocs")  # ty:ignore[unresolved-attribute]
+    config.theme = Theme("readthedocs")  # ty:ignore[missing-attribute]
     plugin.on_config(config=config)  # ty:ignore[invalid-argument-type]
     assert plugin._strip_title_tags is True
 
